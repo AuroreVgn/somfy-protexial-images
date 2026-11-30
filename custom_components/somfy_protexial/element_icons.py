@@ -50,7 +50,23 @@ def element_icon_family(element: dict) -> str | None:
         return "keypad"
 
     # Remote controls.
-    if _matches(label, ("tc multi", "tc 4", "tc 2", "tc2", "multi-fb", "fb", "afst. bed. 4", "m. afst. bed", "multi rc", "rc 4")):
+    if _matches(
+        label,
+        (
+            "tc multi",
+            "tcmulti",
+            "tc 4",
+            "tc4",
+            "tc 2",
+            "tc2",
+            "multi-fb",
+            "fb",
+            "afst. bed. 4",
+            "m. afst. bed",
+            "multi rc",
+            "rc 4",
+        ),
+    ):
         return "remote"
 
     # Badges / keys.
