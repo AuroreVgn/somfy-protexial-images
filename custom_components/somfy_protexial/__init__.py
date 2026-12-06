@@ -37,6 +37,7 @@ from .const import (
     CONF_INSTALLER_USERNAME,
     CONF_MODES,
     CONF_NIGHT_ZONES,
+    CONF_SW_VERSION,
     COORDINATOR,
     DEVICE_INFO,
     REFRESH_ELEMENTS,
@@ -44,7 +45,6 @@ from .const import (
     DOMAIN,
     ApiType,
     Zone,
-    CONF_SW_VERSION,
 )
 from .protexial import SomfyProtexial
 from .somfy_exception import SomfyAuthError, SomfyException
@@ -329,7 +329,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         manufacturer="Somfy",
         name="Somfy Protexial",
         model="Protexial",
-        sw_version=entry.data.get(CONF_SW_VERSION,,
+        sw_version=entry.data.get(
+            CONF_SW_VERSION,
+        ),
     )
 
     device_info = DeviceInfo(
@@ -338,7 +340,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         name="Somfy Protexial",
         manufacturer="Somfy",
         model="Protexial",
-        sw_version=entry.data.get(CONF_SW_VERSION,),
+        sw_version=entry.data.get(
+            CONF_SW_VERSION,
+        ),
     )
 
     hass.data[DOMAIN][entry.entry_id] = {
