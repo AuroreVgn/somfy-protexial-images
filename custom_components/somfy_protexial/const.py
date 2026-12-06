@@ -9,6 +9,7 @@ from homeassistant.const import EntityCategory, UnitOfTime
 DOMAIN = "somfy_protexial"
 IMAGE_SURVEILLANCE_STATE_SIGNAL = f"{DOMAIN}_image_surveillance_state"
 
+CONF_SW_VERSION = "sw_version"
 CONF_API_TYPE = "api_type"
 CONF_CODE = "code"
 CONF_CODES = "codes"
