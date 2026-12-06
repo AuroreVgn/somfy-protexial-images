@@ -9,7 +9,6 @@ import time
 from homeassistant.components.alarm_control_panel import AlarmControlPanelEntityFeature
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
-    ATTR_SW_VERSION,
     CONF_PASSWORD,
     CONF_SCAN_INTERVAL,
     CONF_URL,
@@ -45,6 +44,7 @@ from .const import (
     DOMAIN,
     ApiType,
     Zone,
+    CONF_SW_VERSION,
 )
 from .protexial import SomfyProtexial
 from .somfy_exception import SomfyAuthError, SomfyException
@@ -329,7 +329,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         manufacturer="Somfy",
         name="Somfy Protexial",
         model="Protexial",
-        sw_version=entry.data.get(ATTR_SW_VERSION),
+        sw_version=entry.data.get(CONF_SW_VERSION,,
     )
 
     device_info = DeviceInfo(
@@ -338,7 +338,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         name="Somfy Protexial",
         manufacturer="Somfy",
         model="Protexial",
-        sw_version=entry.data.get(ATTR_SW_VERSION),
+        sw_version=entry.data.get(CONF_SW_VERSION,),
     )
 
     hass.data[DOMAIN][entry.entry_id] = {
