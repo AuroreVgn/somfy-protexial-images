@@ -36,12 +36,13 @@
           "night_zones": "Arm night zone(s)",
           "home_zones": "Arm home zone(s)",
           "arm_code": "Optional 4 digits arm code",
-          "scan_interval": "Refresh interval in seconds — 0 disables automatic refresh",
+          "scan_interval": "Refresh interval when armed, in seconds — 0 disables automatic refresh",
           "installer_username": "Installer username (optional)",
           "installer_password": "Installer password (optional)",
           "arm_code_required": "Require code for arming (disarming remains protected)",
           "image_server_url": "Local image server URL",
-          "image_count": "Number of recent photos to expose"
+          "image_count": "Number of recent photos to expose",
+          "idle_scan_interval": "Refresh interval when disarmed, in seconds — 0 disables automatic refresh"
         }
       },
       "reauth_confirm": {
@@ -87,10 +88,10 @@
         "0": "Arm mode disabled",
         "1": "A",
         "2": "B",
-        "4": "C",
         "3": "A + B",
-        "6": "B + C",
-        "5": "A + C"
+        "4": "C",
+        "5": "A + C",
+        "6": "B + C"
       }
     }
   },
@@ -261,10 +262,13 @@
     },
     "number": {
       "refresh_interval": {
-        "name": "Refresh interval"
+        "name": "Refresh interval (armed)"
       },
       "entry_delay": {
         "name": "Entry delay"
+      },
+      "refresh_interval_idle": {
+        "name": "Refresh interval (disarmed)"
       }
     },
     "image": {
