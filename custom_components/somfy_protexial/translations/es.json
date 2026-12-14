@@ -36,12 +36,13 @@
           "night_zones": "Armar zona(s) nocturna(s)",
           "home_zones": "Armar zona(s) en casa",
           "arm_code": "Código de armado opcional de 4 dígitos",
-          "scan_interval": "Intervalo de actualización en segundos — 0 desactiva la actualización automática",
+          "scan_interval": "Intervalo de actualización con la alarma activada, en segundos — 0 desactiva la actualización automática",
           "installer_username": "Nombre de usuario del instalador (opcional)",
           "installer_password": "Contraseña del instalador (opcional)",
           "arm_code_required": "Exigir código para armar (el desarmado sigue protegido)",
           "image_server_url": "URL del servidor local de imágenes",
-          "image_count": "Número de fotos recientes que se mostrarán"
+          "image_count": "Número de fotos recientes que se mostrarán",
+          "idle_scan_interval": "Intervalo de actualización con la alarma desactivada, en segundos — 0 desactiva la actualización automática"
         }
       },
       "reauth_confirm": {
@@ -87,10 +88,10 @@
         "0": "Modo de armado desactivado",
         "1": "A",
         "2": "B",
-        "4": "C",
         "3": "A + B",
-        "6": "B + C",
-        "5": "A + C"
+        "4": "C",
+        "5": "A + C",
+        "6": "B + C"
       }
     }
   },
@@ -261,10 +262,13 @@
     },
     "number": {
       "refresh_interval": {
-        "name": "Intervalo de actualización"
+        "name": "Intervalo alarma activada"
       },
       "entry_delay": {
         "name": "Temporización de entrada"
+      },
+      "refresh_interval_idle": {
+        "name": "Intervalo alarma desactivada"
       }
     },
     "image": {

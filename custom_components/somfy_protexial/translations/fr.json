@@ -36,12 +36,13 @@
           "night_zones": "Zone(s) Nuit",
           "home_zones": "Zone(s) en présence",
           "arm_code": "Code d'armement à 4 chiffres optionnel",
-          "scan_interval": "Intervalle d’actualisation en secondes — 0 désactive l’actualisation automatique",
+          "scan_interval": "Intervalle d’actualisation alarme activée, en secondes — 0 désactive l’actualisation automatique",
           "installer_username": "Nom d’utilisateur Installateur (optionnel)",
           "installer_password": "Mot de passe Installateur (optionnel)",
           "arm_code_required": "Code requis pour l’armement (le désarmement reste protégé)",
           "image_server_url": "URL du serveur local des images",
-          "image_count": "Nombre de photos récentes à exposer"
+          "image_count": "Nombre de photos récentes à exposer",
+          "idle_scan_interval": "Intervalle d’actualisation alarme désactivée, en secondes — 0 désactive l’actualisation automatique"
         }
       },
       "reauth_confirm": {
@@ -87,10 +88,10 @@
         "0": "Mode d'armement désactivé",
         "1": "A",
         "2": "B",
-        "4": "C",
         "3": "A + B",
-        "6": "B + C",
-        "5": "A + C"
+        "4": "C",
+        "5": "A + C",
+        "6": "B + C"
       }
     }
   },
@@ -271,10 +272,13 @@
     },
     "number": {
       "refresh_interval": {
-        "name": "Intervalle d’actualisation"
+        "name": "Intervalle alarme activée"
       },
       "entry_delay": {
         "name": "Temporisation d'entrée"
+      },
+      "refresh_interval_idle": {
+        "name": "Intervalle alarme désactivée"
       }
     },
     "image": {

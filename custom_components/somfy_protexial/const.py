@@ -22,12 +22,18 @@ CONF_IMAGE_SERVER_URL = "image_server_url"
 CONF_IMAGE_COUNT = "image_count"
 CONF_INSTALLER_USERNAME = "installer_username"
 CONF_INSTALLER_PASSWORD = "installer_password"
+CONF_IDLE_SCAN_INTERVAL = "idle_scan_interval"
+
+DEFAULT_SCAN_INTERVAL = 60
+DEFAULT_IDLE_SCAN_INTERVAL = 900
+MAX_SCAN_INTERVAL = 86400
 
 API = "api"
 COORDINATOR = "coordinator"
 DEVICE_INFO = "device_info"
 REFRESH_ELEMENTS = "refresh_elements"
 REFRESH_INTERVAL_STORE = "refresh_interval_store"
+POLLING = "polling"
 
 CHALLENGE_REGEX = r"\b[A-F][1-5]\b"
 

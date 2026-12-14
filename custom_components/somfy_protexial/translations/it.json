@@ -36,12 +36,13 @@
           "night_zones": "Inserisci zona/e notte",
           "home_zones": "Inserisci zona/e casa",
           "arm_code": "Codice di inserimento opzionale di 4 cifre",
-          "scan_interval": "Intervallo di aggiornamento in secondi — 0 disabilita l'aggiornamento automatico",
+          "scan_interval": "Intervallo di aggiornamento con allarme inserito, in secondi — 0 disabilita l'aggiornamento automatico",
           "installer_username": "Nome utente installatore (opzionale)",
           "installer_password": "Password installatore (opzionale)",
           "arm_code_required": "Richiedi il codice per l’inserimento (il disinserimento resta protetto)",
           "image_server_url": "URL del server locale delle immagini",
-          "image_count": "Numero di foto recenti da esporre"
+          "image_count": "Numero di foto recenti da esporre",
+          "idle_scan_interval": "Intervallo di aggiornamento con allarme disinserito, in secondi — 0 disabilita l'aggiornamento automatico"
         }
       },
       "reauth_confirm": {
@@ -87,10 +88,10 @@
         "0": "Modalità di inserimento disattivata",
         "1": "A",
         "2": "B",
-        "4": "C",
         "3": "A + B",
-        "6": "B + C",
-        "5": "A + C"
+        "4": "C",
+        "5": "A + C",
+        "6": "B + C"
       }
     }
   },
@@ -261,10 +262,13 @@
     },
     "number": {
       "refresh_interval": {
-        "name": "Intervallo di aggiornamento"
+        "name": "Intervallo allarme inserito"
       },
       "entry_delay": {
         "name": "Ritardo di ingresso"
+      },
+      "refresh_interval_idle": {
+        "name": "Intervallo allarme disinserito"
       }
     },
     "image": {
