@@ -36,12 +36,13 @@
           "night_zones": "Ativar zona(s) noturna(s)",
           "home_zones": "Ativar zona(s) em casa",
           "arm_code": "Código de ativação opcional de 4 dígitos",
-          "scan_interval": "Intervalo de atualização em segundos — 0 desativa a atualização automática",
+          "scan_interval": "Intervalo de atualização com o alarme ativado, em segundos — 0 desativa a atualização automática",
           "installer_username": "Nome de utilizador do instalador (opcional)",
           "installer_password": "Palavra-passe do instalador (opcional)",
           "arm_code_required": "Exigir código para ativar (a desativação continua protegida)",
           "image_server_url": "URL do servidor local de imagens",
-          "image_count": "Número de fotos recentes a expor"
+          "image_count": "Número de fotos recentes a expor",
+          "idle_scan_interval": "Intervalo de atualização com o alarme desativado, em segundos — 0 desativa a atualização automática"
         }
       },
       "reauth_confirm": {
@@ -87,10 +88,10 @@
         "0": "Modo de ativação desativado",
         "1": "A",
         "2": "B",
-        "4": "C",
         "3": "A + B",
-        "6": "B + C",
-        "5": "A + C"
+        "4": "C",
+        "5": "A + C",
+        "6": "B + C"
       }
     }
   },
@@ -261,10 +262,13 @@
     },
     "number": {
       "refresh_interval": {
-        "name": "Intervalo de atualização"
+        "name": "Intervalo alarme ativado"
       },
       "entry_delay": {
         "name": "Temporização de entrada"
+      },
+      "refresh_interval_idle": {
+        "name": "Intervalo alarme desativado"
       }
     },
     "image": {
