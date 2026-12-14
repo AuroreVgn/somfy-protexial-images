@@ -36,12 +36,13 @@
           "night_zones": "Nachtzone(n) scharf",
           "home_zones": "Anwesend-Zone(n) scharf",
           "arm_code": "Optionaler 4-stelliger Scharfschaltungscode",
-          "scan_interval": "Aktualisierungsintervall in Sekunden — 0 deaktiviert die automatische Aktualisierung",
+          "scan_interval": "Aktualisierungsintervall bei scharfgeschalteter Alarmanlage, in Sekunden — 0 deaktiviert die automatische Aktualisierung",
           "installer_username": "Installateur-Benutzername (optional)",
           "installer_password": "Installateur-Passwort (optional)",
           "arm_code_required": "Code zum Scharfschalten erforderlich (Unscharfschalten bleibt geschützt)",
           "image_server_url": "URL des lokalen Bildservers",
-          "image_count": "Anzahl der anzuzeigenden letzten Fotos"
+          "image_count": "Anzahl der anzuzeigenden letzten Fotos",
+          "idle_scan_interval": "Aktualisierungsintervall bei unscharfer Alarmanlage, in Sekunden — 0 deaktiviert die automatische Aktualisierung"
         }
       },
       "reauth_confirm": {
@@ -87,10 +88,10 @@
         "0": "Scharfschaltungsmodus deaktiviert",
         "1": "A",
         "2": "B",
-        "4": "C",
         "3": "A + B",
-        "6": "B + C",
-        "5": "A + C"
+        "4": "C",
+        "5": "A + C",
+        "6": "B + C"
       }
     }
   },
@@ -261,10 +262,13 @@
     },
     "number": {
       "refresh_interval": {
-        "name": "Aktualisierungsintervall"
+        "name": "Intervall scharf"
       },
       "entry_delay": {
         "name": "Eingangsverzögerung"
+      },
+      "refresh_interval_idle": {
+        "name": "Intervall unscharf"
       }
     },
     "image": {
