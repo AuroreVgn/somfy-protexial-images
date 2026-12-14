@@ -406,6 +406,9 @@ class ProtexialOptionsFlowHandler(config_entries.OptionsFlow):
                     # Keep the original setup value for backward compatibility.
                     # Runtime changes are managed by the refresh interval entity.
                     CONF_SCAN_INTERVAL: self._config_entry.data.get(CONF_SCAN_INTERVAL, 60),
+                    CONF_IDLE_SCAN_INTERVAL: self._config_entry.data.get(
+                        CONF_IDLE_SCAN_INTERVAL, DEFAULT_IDLE_SCAN_INTERVAL
+                    ),
                     CONF_IMAGE_SERVER_URL: user_input.get(CONF_IMAGE_SERVER_URL, "").strip().rstrip("/"),
                     CONF_IMAGE_COUNT: int(user_input[CONF_IMAGE_COUNT]),
                     CONF_SW_VERSION: self._config_entry.data[CONF_SW_VERSION],
