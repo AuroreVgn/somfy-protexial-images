@@ -2,6 +2,7 @@
 Somfy Protexial
 """
 
+from datetime import timedelta
 import logging
 import time
 
