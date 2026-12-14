@@ -34,12 +34,16 @@ from .const import (
     CONF_CODE,
     CONF_CODES,
     CONF_HOME_ZONES,
+    CONF_IDLE_SCAN_INTERVAL,
     CONF_IMAGE_COUNT,
     CONF_IMAGE_SERVER_URL,
     CONF_INSTALLER_PASSWORD,
     CONF_INSTALLER_USERNAME,
     CONF_NIGHT_ZONES,
     CONF_SW_VERSION,
+    DEFAULT_IDLE_SCAN_INTERVAL,
+    DEFAULT_SCAN_INTERVAL,
+    MAX_SCAN_INTERVAL,
     DOMAIN,
     Zone,
 )
@@ -225,7 +229,8 @@ class ProtexialConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_HOME_ZONES: home_zones,
                         CONF_ARM_CODE: arm_code,
                         CONF_ARM_CODE_REQUIRED: user_input[CONF_ARM_CODE_REQUIRED],
-                        CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL],
+                        CONF_SCAN_INTERVAL: user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
+                        CONF_IDLE_SCAN_INTERVAL: user_input.get(CONF_IDLE_SCAN_INTERVAL, DEFAULT_IDLE_SCAN_INTERVAL),
                         CONF_IMAGE_SERVER_URL: user_input.get(CONF_IMAGE_SERVER_URL, "").strip().rstrip("/"),
                         CONF_IMAGE_COUNT: int(user_input[CONF_IMAGE_COUNT]),
                         CONF_SW_VERSION: self.version,
@@ -265,9 +270,24 @@ class ProtexialConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Optional(CONF_INSTALLER_PASSWORD): TextSelector(
                         TextSelectorConfig(type=TextSelectorType.PASSWORD)
                     ),
-                    vol.Required(CONF_SCAN_INTERVAL, default=60): NumberSelector(
+                    vol.Optional(
+                        CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL
+                    ): NumberSelector(
                         NumberSelectorConfig(
-                            mode=NumberSelectorMode.BOX, min=0, max=86400, step=1
+                            mode=NumberSelectorMode.BOX,
+                            min=0,
+                            max=MAX_SCAN_INTERVAL,
+                            step=1,
+                        )
+                    ),
+                    vol.Optional(
+                        CONF_IDLE_SCAN_INTERVAL, default=DEFAULT_IDLE_SCAN_INTERVAL
+                    ): NumberSelector(
+                        NumberSelectorConfig(
+                            mode=NumberSelectorMode.BOX,
+                            min=0,
+                            max=MAX_SCAN_INTERVAL,
+                            step=1,
                         )
                     ),
                     vol.Optional(CONF_IMAGE_SERVER_URL, default=""): cv.string,
