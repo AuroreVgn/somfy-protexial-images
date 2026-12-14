@@ -93,6 +93,7 @@ class SomfyRefreshIntervalNumber(NumberEntity):
         await self._polling.async_set(self._kind, int(value))
         self.async_write_ha_state()
 
+
 class SomfyEntryDelayNumber(NumberEntity):
     """Installer entry delay (tempoentree) in seconds."""
 
