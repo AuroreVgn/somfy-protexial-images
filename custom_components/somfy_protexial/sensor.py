@@ -141,6 +141,11 @@ class ProtexialSensor(CoordinatorEntity, SensorEntity):
         """Return the native value exposed to Home Assistant."""
         return self._native_value
 
+    async def async_added_to_hass(self) -> None:
+        """Initialize from the coordinator's first refresh."""
+        await super().async_added_to_hass()
+        self._handle_coordinator_update()
+
     def _handle_coordinator_update(self) -> None:
         """Handle updated coordinator data."""
         value = (self.coordinator.data or {}).get(self.entity_description.key)
@@ -244,6 +249,11 @@ class ProtexialEventJournalSensor(CoordinatorEntity, SensorEntity):
     def extra_state_attributes(self):
         """Expose the 10 most recent journal entries."""
         return {"events": self._events}
+
+    async def async_added_to_hass(self) -> None:
+        """Initialize from the coordinator's first refresh."""
+        await super().async_added_to_hass()
+        self._handle_coordinator_update()
 
     def _handle_coordinator_update(self) -> None:
         events = (self.coordinator.data or {}).get("event_journal") or []
