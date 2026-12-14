@@ -2,7 +2,6 @@
 Somfy Protexial
 """
 
-from datetime import timedelta
 import logging
 import time
 
@@ -10,7 +9,6 @@ from homeassistant.components.alarm_control_panel import AlarmControlPanelEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     CONF_PASSWORD,
-    CONF_SCAN_INTERVAL,
     CONF_URL,
     CONF_USERNAME,
     EVENT_HOMEASSISTANT_STOP,
@@ -41,11 +39,12 @@ from .const import (
     COORDINATOR,
     DEVICE_INFO,
     REFRESH_ELEMENTS,
-    REFRESH_INTERVAL_STORE,
+    POLLING,
     DOMAIN,
     ApiType,
     Zone,
 )
+from .polling import PollingController
 from .protexial import SomfyProtexial
 from .somfy_exception import SomfyAuthError, SomfyException
 
@@ -107,6 +106,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     last_image_transmitter = None
     last_image_transmitter_next_update = None
 
+    refresh_interval_store = Store(
+        hass, 1, f"{DOMAIN}.{entry.entry_id}.refresh_interval"
+    )
+    polling = PollingController(refresh_interval_store, entry.data)
+    await polling.async_load()
+
     image_server_url = str(entry.data.get(CONF_IMAGE_SERVER_URL, "") or "").strip().rstrip("/")
     image_count = int(entry.data.get(CONF_IMAGE_COUNT, 5))
 
@@ -137,6 +142,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 "opegsm": st.opegsm,
                 "camera": st.camera,
             }
+            polling.update_armed(current_status)
             _LOGGER.debug("new status: %s - old: %s", current_status, last_status)
 
             status_changed = current_status != last_status
@@ -290,36 +296,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 "last_ftp": last_ftp,
                 "last_local_communication": last_local_communication,
             }
+            polling.apply()
             return status_dict
         except SomfyAuthError as err:
             raise ConfigEntryAuthFailed("Somfy authentication failed") from err
         except Exception as err:
             raise UpdateFailed(f"Error communicating with API: {err}")
 
-    # The config-entry value is only the initial/default value. Once the
-    # refresh interval entity has been used, its dedicated Store value is the
-    # single source of truth across reloads and Home Assistant restarts.
-    refresh_interval_store = Store(
-        hass, 1, f"{DOMAIN}.{entry.entry_id}.refresh_interval"
-    )
-    stored_refresh_interval = await refresh_interval_store.async_load()
-    if isinstance(stored_refresh_interval, dict):
-        stored_refresh_interval = stored_refresh_interval.get("value")
-    try:
-        scan_interval = int(stored_refresh_interval)
-    except (TypeError, ValueError):
-        scan_interval = int(entry.data.get(CONF_SCAN_INTERVAL, 60))
-    if not 0 <= scan_interval <= 86400:
-        scan_interval = int(entry.data.get(CONF_SCAN_INTERVAL, 60))
-    update_interval = None if scan_interval == 0 else timedelta(seconds=scan_interval)
-
     coordinator = DataUpdateCoordinator(
         hass,
         _LOGGER,
         name="Somfy Protexial status update",
         update_method=_get_status,
-        update_interval=update_interval,
+        update_interval=polling.current_interval(),
     )
+
+    polling.coordinator = coordinator
 
     device_registry = dr.async_get(hass)
     device_registry.async_get_or_create(
@@ -350,7 +342,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         COORDINATOR: coordinator,
         DEVICE_INFO: device_info,
         REFRESH_ELEMENTS: _refresh_elements,
-        REFRESH_INTERVAL_STORE: refresh_interval_store,
+        POLLING: polling,
     }
 
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
