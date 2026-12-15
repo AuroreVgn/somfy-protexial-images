@@ -30,7 +30,7 @@ from .protexial_api import ProtexialApi
 from .protexial_io_api import ProtexialIOApi
 from .protexiom_api import ProtexiomApi
 from .protexiom_alt_api import ProtexiomAltApi
-from .somfy_exception import SomfyAuthError, SomfyException
+from .somfy_exception import SomfyAuthError, SomfyException, SomfyHttpError
 
 _LOGGER: logging.Logger = logging.getLogger(__name__)
 _PRINTABLE_CHARS = set(string.printable)
@@ -268,7 +268,9 @@ class SomfyProtexial:
             _LOGGER.debug("Response body logging disabled to protect credentials")
 
             if response.status != 200:
-                raise SomfyException(f"Http error ({response.status})")
+                raise SomfyHttpError(
+                    f"Http error ({response.status})", response.status
+                )
 
             # Default page redirection => login may be required
             if (
@@ -806,6 +808,36 @@ class SomfyProtexial:
         except SomfyAuthError:
             # Never retry with known-invalid credentials.
             raise
+        except SomfyHttpError as ex:
+            # A missing page is a routing/firmware mismatch, not an expired
+            # session. Do not log out and back in after a 404.
+            if ex.status == 404:
+                raise
+            # Other HTTP failures retain the existing bounded recovery path.
+            if is_background_read:
+                now = time.monotonic()
+                if (
+                    self._last_read_recovery_attempt
+                    and now - self._last_read_recovery_attempt
+                    < self._read_recovery_cooldown
+                ):
+                    raise
+                self._last_read_recovery_attempt = now
+            _LOGGER.warning(
+                "Request failed (%s); forcing a fresh login and retrying "
+                "once (Jeedom-style session recovery)",
+                ex,
+            )
+            try:
+                await self.__logout()
+            except SomfyException as logout_ex:
+                _LOGGER.debug("Logout before retry failed (ignored): %s", logout_ex)
+            self.cookie = None
+            await self.__login()
+            result = await func(*args, **kwargs)
+            if is_background_read:
+                self._last_read_recovery_attempt = 0.0
+            return result
         except SomfyException as ex:
             # Background polling must not attempt a new login every cycle
             # when the central is already struggling. Do not apply this
@@ -1046,6 +1078,11 @@ class SomfyProtexial:
             await self.__erase_default(form)
 
     async def get_image_transmitter_status(self) -> dict:
+        """Serialize this read with all other exchanges with the centrale."""
+        async with self._session_lock:
+            return await self.__get_image_transmitter_status()
+
+    async def __get_image_transmitter_status(self) -> dict:
         """Read the transmitter connection state from the image page.
 
         The Somfy page renders the "Liaison transmetteur" icon through one of
@@ -1141,10 +1178,15 @@ class SomfyProtexial:
             try:
                 await self.__do_call("post", candidate, data=form)
                 return
-            except SomfyException as ex:
+            except SomfyHttpError as ex:
+                # Only a 404 proves that this URL variant is unavailable.
+                # A timeout or another failure may happen after the centrale
+                # has processed the POST, so never send the command to another URL.
+                if ex.status != 404:
+                    raise
                 last_exception = ex
                 _LOGGER.debug(
-                    "Image surveillance command failed on %s: %s",
+                    "Image surveillance page not found on %s: %s",
                     candidate,
                     ex,
                 )
@@ -1155,14 +1197,16 @@ class SomfyProtexial:
 
     async def start_image_surveillance(self):
         """Start image surveillance / patrol mode."""
-        form = self.api.get_start_image_surveillance_payload()
-        await self.__with_session_retry(self.__image_surveillance_command, form)
+        async with self._session_lock:
+            form = self.api.get_start_image_surveillance_payload()
+            await self.__with_session_retry(self.__image_surveillance_command, form)
 
 
     async def stop_image_surveillance(self):
         """Stop image surveillance / patrol mode."""
-        form = self.api.get_stop_image_surveillance_payload()
-        await self.__with_session_retry(self.__image_surveillance_command, form)
+        async with self._session_lock:
+            form = self.api.get_stop_image_surveillance_payload()
+            await self.__with_session_retry(self.__image_surveillance_command, form)
 
 
     def _parse_installer_general_form(self, page_html: str) -> tuple[dict[str, str], set[str]]:
