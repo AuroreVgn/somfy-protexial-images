@@ -231,7 +231,9 @@ class ProtexialConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_HOME_ZONES: home_zones,
                         CONF_ARM_CODE: arm_code,
                         CONF_ARM_CODE_REQUIRED: user_input[CONF_ARM_CODE_REQUIRED],
-                        CONF_ENABLE_OPENING_SENSORS: user_input[CONF_ENABLE_OPENING_SENSORS],
+                        CONF_ENABLE_OPENING_SENSORS: user_input[
+                            CONF_ENABLE_OPENING_SENSORS
+                        ],
                         CONF_SCAN_INTERVAL: user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
                         CONF_IDLE_SCAN_INTERVAL: user_input.get(CONF_IDLE_SCAN_INTERVAL, DEFAULT_IDLE_SCAN_INTERVAL),
                         CONF_IMAGE_SERVER_URL: user_input.get(CONF_IMAGE_SERVER_URL, "").strip().rstrip("/"),
