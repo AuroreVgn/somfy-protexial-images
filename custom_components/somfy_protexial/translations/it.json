@@ -14,6 +14,9 @@
           "username": "Nome utente",
           "password": "Password",
           "code": "Codice"
+        },
+        "data_description": {
+          "username": "Predefinito: non modificare per la stragrande maggioranza delle centrali."
         }
       },
       "admin_login": {
@@ -42,7 +45,12 @@
           "arm_code_required": "Richiedi il codice per l’inserimento (il disinserimento resta protetto)",
           "image_server_url": "URL del server locale delle immagini",
           "image_count": "Numero di foto recenti da esporre",
-          "idle_scan_interval": "Intervallo di aggiornamento con allarme disinserito, in secondi — 0 disabilita l'aggiornamento automatico"
+          "idle_scan_interval": "Intervallo di aggiornamento con allarme disinserito, in secondi — 0 disabilita l'aggiornamento automatico",
+          "enable_opening_sensors": "Sensori dedicati per l'apertura (aggiunge un sensore separato che indica se ogni apertura è aperta o chiusa)"
+        },
+        "data_description": {
+          "installer_password": "Inserire la password dell'installatore consente di accedere alle impostazioni avanzate, come la regolazione dell'ora e soprattutto la messa in pausa dei singoli elementi.",
+          "installer_username": "Predefinito: non modificare per la stragrande maggioranza delle centrali."
         }
       },
       "reauth_confirm": {
@@ -73,7 +81,12 @@
           "installer_password": "Password installatore (opzionale)",
           "arm_code_required": "Richiedi il codice per l’inserimento (il disinserimento resta protetto)",
           "image_server_url": "URL del server locale delle immagini",
-          "image_count": "Numero di foto recenti da esporre"
+          "image_count": "Numero di foto recenti da esporre",
+          "enable_opening_sensors": "Sensori dedicati per l'apertura (aggiunge un sensore separato che indica se ogni apertura è aperta o chiusa)"
+        },
+        "data_description": {
+          "installer_password": "Inserire la password dell'installatore consente di accedere alle impostazioni avanzate, come la regolazione dell'ora e soprattutto la messa in pausa dei singoli elementi.",
+          "installer_username": "Predefinito: non modificare per la stragrande maggioranza delle centrali."
         }
       }
     },

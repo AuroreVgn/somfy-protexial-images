@@ -14,6 +14,9 @@
           "username": "Nom d'utilisateur",
           "password": "Mot de passe",
           "code": "Code"
+        },
+        "data_description": {
+          "username": "Par défaut : ne pas modifier pour l'immense majorité des centrales."
         }
       },
       "admin_login": {
@@ -42,7 +45,12 @@
           "arm_code_required": "Code requis pour l’armement (le désarmement reste protégé)",
           "image_server_url": "URL du serveur local des images",
           "image_count": "Nombre de photos récentes à exposer",
-          "idle_scan_interval": "Intervalle d’actualisation alarme désactivée, en secondes — 0 désactive l’actualisation automatique"
+          "idle_scan_interval": "Intervalle d’actualisation alarme désactivée, en secondes — 0 désactive l’actualisation automatique",
+          "enable_opening_sensors": "Capteurs dédiés à l’ouverture (ajoute un capteur distinct indiquant si chaque ouvrant est ouvert ou fermé)"
+        },
+        "data_description": {
+          "installer_password": "Saisir le mot de passe installateur permet d'accéder aux réglages avancés tels que la mise à l'heure, mais surtout à la mise en pause des différents éléments.",
+          "installer_username": "Par défaut : ne pas modifier pour l'immense majorité des centrales."
         }
       },
       "reauth_confirm": {
@@ -73,7 +81,12 @@
           "installer_password": "Mot de passe Installateur (optionnel)",
           "arm_code_required": "Code requis pour l’armement (le désarmement reste protégé)",
           "image_server_url": "URL du serveur local des images",
-          "image_count": "Nombre de photos récentes à exposer"
+          "image_count": "Nombre de photos récentes à exposer",
+          "enable_opening_sensors": "Capteurs dédiés à l’ouverture (ajoute un capteur distinct indiquant si chaque ouvrant est ouvert ou fermé)"
+        },
+        "data_description": {
+          "installer_password": "Saisir le mot de passe installateur permet d'accéder aux réglages avancés tels que la mise à l'heure, mais surtout à la mise en pause des différents éléments.",
+          "installer_username": "Par défaut : ne pas modifier pour l'immense majorité des centrales."
         }
       }
     },
