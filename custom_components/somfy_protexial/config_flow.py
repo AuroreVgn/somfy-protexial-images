@@ -14,6 +14,7 @@ from homeassistant.core import callback
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers import aiohttp_client, config_validation as cv
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -274,7 +275,7 @@ class ProtexialConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Required(
                         CONF_ENABLE_OPENING_SENSORS,
                         default=DEFAULT_ENABLE_OPENING_SENSORS,
-                    ): cv.boolean,
+                    ): BooleanSelector(),
                     vol.Optional(CONF_INSTALLER_USERNAME, default="i"): cv.string,
                     vol.Optional(CONF_INSTALLER_PASSWORD): TextSelector(
                         TextSelectorConfig(type=TextSelectorType.PASSWORD)
@@ -470,7 +471,7 @@ class ProtexialOptionsFlowHandler(config_entries.OptionsFlow):
                         default=self._config_entry.data.get(
                             CONF_ENABLE_OPENING_SENSORS, DEFAULT_ENABLE_OPENING_SENSORS
                         ),
-                    ): cv.boolean,
+                    ): BooleanSelector(),
                     vol.Optional(
                         CONF_INSTALLER_USERNAME,
                         default=self._config_entry.data.get(CONF_INSTALLER_USERNAME) or "i",
