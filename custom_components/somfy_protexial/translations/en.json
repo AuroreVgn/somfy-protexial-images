@@ -5,7 +5,7 @@
         "description": "Provide your Protexial central local web interface URL",
         "data": {
           "url": "URL",
-          "single_instance_allowed": "Only one instance is allowed"
+          "single_instance_allowed": "Single instane allowed"
         }
       },
       "login": {
@@ -34,19 +34,19 @@
         }
       },
       "config": {
-        "description": "Choose additional optional arming modes alongside 'Arm away (Zones A+B+C)'",
+        "description": "Choose other optional arm modes in addition to 'Arm away (Zones A+B+C)'",
         "data": {
-          "night_zones": "Night arming zone(s)",
-          "home_zones": "Home arming zone(s)",
-          "arm_code": "Optional 4-digit arming code",
+          "night_zones": "Arm night zone(s)",
+          "home_zones": "Arm home zone(s)",
+          "arm_code": "Optional 4 digits arm code",
           "scan_interval": "Refresh interval when armed, in seconds — 0 disables automatic refresh",
           "installer_username": "Installer username (optional)",
           "installer_password": "Installer password (optional)",
-          "arm_code_required": "Require a code to arm (disarming still requires a code)",
+          "arm_code_required": "Require code for arming (disarming remains protected)",
           "image_server_url": "Local image server URL",
-          "image_count": "Number of recent photos to make available",
+          "image_count": "Number of recent photos to expose",
           "idle_scan_interval": "Refresh interval when disarmed, in seconds — 0 disables automatic refresh",
-          "enable_opening_sensors": "Enable dedicated opening sensors (adds a separate sensor showing whether each opening is open or closed)"
+          "enable_opening_sensors": "Dedicated opening sensors (adds a separate sensor indicating whether each opening is open or closed)"
         },
         "data_description": {
           "installer_password": "Entering the installer password provides access to advanced settings, such as setting the time and, most importantly, pausing individual devices.",
@@ -64,25 +64,25 @@
     "error": {
       "auth": "Wrong Username/Password/Code.",
       "connection": "Unable to connect to the server.",
-      "arm_code": "Arming code must be 4 digits.",
-      "same_zones": "The zones selected for night and home arming must be different."
+      "arm_code": "Arm code must be 4 digits.",
+      "same_zones": "Selected zones for night and away arm modes must be different."
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Choose additional optional arming modes alongside 'Arm away (Zones A+B+C)'",
+        "description": "Choose other optional arm modes in addition to 'Arm away (Zones A+B+C)'",
         "data": {
-          "night_zones": "Night arming zone(s)",
-          "home_zones": "Home arming zone(s)",
-          "arm_code": "Optional 4-digit arming code",
+          "night_zones": "Arm night zone(s)",
+          "home_zones": "Arm home zone(s)",
+          "arm_code": "Optional 4 digits arm code",
           "scan_interval": "Scan interval (seconds)",
           "installer_username": "Installer username (optional)",
           "installer_password": "Installer password (optional)",
-          "arm_code_required": "Require a code to arm (disarming still requires a code)",
+          "arm_code_required": "Require code for arming (disarming remains protected)",
           "image_server_url": "Local image server URL",
-          "image_count": "Number of recent photos to make available",
-          "enable_opening_sensors": "Enable dedicated opening sensors (adds a separate sensor showing whether each opening is open or closed)"
+          "image_count": "Number of recent photos to expose",
+          "enable_opening_sensors": "Dedicated opening sensors (adds a separate sensor indicating whether each opening is open or closed)"
         },
         "data_description": {
           "installer_password": "Entering the installer password provides access to advanced settings, such as setting the time and, most importantly, pausing individual devices.",
@@ -98,7 +98,7 @@
   "selector": {
     "zones": {
       "options": {
-        "0": "Arming mode disabled",
+        "0": "Arm mode disabled",
         "1": "A",
         "2": "B",
         "3": "A + B",
