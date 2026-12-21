@@ -271,7 +271,10 @@ class ProtexialConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         TextSelectorConfig(type=TextSelectorType.PASSWORD)
                     ),
                     vol.Required(CONF_ARM_CODE_REQUIRED, default=True): cv.boolean,
-                    vol.Required(CONF_ENABLE_OPENING_SENSORS, default=DEFAULT_ENABLE_OPENING_SENSORS): cv.boolean,
+                    vol.Required(
+                        CONF_ENABLE_OPENING_SENSORS,
+                        default=DEFAULT_ENABLE_OPENING_SENSORS,
+                    ): cv.boolean,
                     vol.Optional(CONF_INSTALLER_USERNAME, default="i"): cv.string,
                     vol.Optional(CONF_INSTALLER_PASSWORD): TextSelector(
                         TextSelectorConfig(type=TextSelectorType.PASSWORD)
