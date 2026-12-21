@@ -14,6 +14,9 @@
           "username": "Gebruikersnaam",
           "password": "Wachtwoord",
           "code": "Code"
+        },
+        "data_description": {
+          "username": "Standaard: niet wijzigen voor de overgrote meerderheid van de centrales."
         }
       },
       "admin_login": {
@@ -42,7 +45,12 @@
           "arm_code_required": "Code vereisen voor inschakelen (uitschakelen blijft beveiligd)",
           "image_server_url": "URL van lokale afbeeldingsserver",
           "image_count": "Aantal recente foto’s om weer te geven",
-          "idle_scan_interval": "Vernieuwingsinterval bij uitgeschakeld alarm, in seconden — 0 schakelt automatische vernieuwing uit"
+          "idle_scan_interval": "Vernieuwingsinterval bij uitgeschakeld alarm, in seconden — 0 schakelt automatische vernieuwing uit",
+          "enable_opening_sensors": "Aparte openingssensoren (voegt een afzonderlijke sensor toe die aangeeft of elke opening open of gesloten is)"
+        },
+        "data_description": {
+          "installer_password": "Door het installateurswachtwoord in te voeren krijgt u toegang tot geavanceerde instellingen, zoals het instellen van de tijd en vooral het pauzeren van afzonderlijke elementen.",
+          "installer_username": "Standaard: niet wijzigen voor de overgrote meerderheid van de centrales."
         }
       },
       "reauth_confirm": {
@@ -73,7 +81,12 @@
           "installer_password": "Wachtwoord installateur (optioneel)",
           "arm_code_required": "Code vereisen voor inschakelen (uitschakelen blijft beveiligd)",
           "image_server_url": "URL van lokale afbeeldingsserver",
-          "image_count": "Aantal recente foto’s om weer te geven"
+          "image_count": "Aantal recente foto’s om weer te geven",
+          "enable_opening_sensors": "Aparte openingssensoren (voegt een afzonderlijke sensor toe die aangeeft of elke opening open of gesloten is)"
+        },
+        "data_description": {
+          "installer_password": "Door het installateurswachtwoord in te voeren krijgt u toegang tot geavanceerde instellingen, zoals het instellen van de tijd en vooral het pauzeren van afzonderlijke elementen.",
+          "installer_username": "Standaard: niet wijzigen voor de overgrote meerderheid van de centrales."
         }
       }
     },
