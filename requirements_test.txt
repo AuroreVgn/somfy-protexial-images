@@ -1,7 +1,6 @@
-# Keep Home Assistant and pytest-homeassistant aligned.
+# Test runner and plugins used by the CI workflow.
 homeassistant==2026.12.3
-pytest-homeassistant==2026.12.3
-pytest>=9.2,<10
+pytest>=8.3,<9
 pytest-asyncio>=1,<2
 pytest-timeout>=2.3,<3
 pytest-xdist>=3.6,<4
