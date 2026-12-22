@@ -57,7 +57,7 @@ jobs:
             BASE="$(git rev-parse HEAD^)"
           fi
 
-          git diff --name-only "$BASE" "$HEAD_SHA" -- > changed_files.txt
+          git diff --name-only --diff-filter=ACMRT "$BASE" "$HEAD_SHA" -- > changed_files.txt
 
           if [ -s changed_files.txt ]; then
             xargs -r pre-commit run --show-diff-on-failure --color=always --files < changed_files.txt
