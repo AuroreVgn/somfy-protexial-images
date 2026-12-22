@@ -18,6 +18,8 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # This repository is a companion image repository, not a public HACS listing.
+          ignore: topics
   hassfest:
     name: Hassfest
     runs-on: ubuntu-latest
