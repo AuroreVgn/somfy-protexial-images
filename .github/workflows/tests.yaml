@@ -60,7 +60,7 @@ jobs:
           git diff --name-only "$BASE" "$HEAD_SHA" -- > changed_files.txt
 
           if [ -s changed_files.txt ]; then
-            xargs -r pre-commit run --files --show-diff-on-failure --color=always < changed_files.txt
+            xargs -r pre-commit run --show-diff-on-failure --color=always --files < changed_files.txt
           else
             echo "No changed files to validate."
           fi
