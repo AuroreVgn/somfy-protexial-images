@@ -37,7 +37,9 @@ async def test_active_and_idle_intervals_switch_with_alarm_state():
 
 @pytest.mark.asyncio
 async def test_zero_interval_disables_polling():
-    polling = PollingController(_store(), {"scan_interval": 60, "idle_scan_interval": 0})
+    polling = PollingController(
+        _store(), {"scan_interval": 60, "idle_scan_interval": 0}
+    )
     polling.update_armed({})
     assert polling.current_interval() is None
 
