@@ -218,6 +218,7 @@ SENSORS = [
         "device_class": SensorDeviceClass.DURATION,
         "native_unit_of_measurement": UnitOfTime.SECONDS,
         "icon": "mdi:timer-sand",
+        "entity_category": EntityCategory.DIAGNOSTIC,
     },
     {
         "id": "last_ftp",
